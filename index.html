@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DayMaster - Planejador Diário</title>
+<link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- Header -->
+        <header class="bg-white rounded-lg shadow-md p-6 mb-6 sticky top-0 z-10">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <h1 class="text-2xl font-bold text-gray-800">DayMaster - Planejador Diário</h1>
+<div class="flex items-center gap-4">
+                    <span class="text-gray-600">Hoje é:</span>
+<select id="daySelector" class="bg-gray-100 border border-gray-300 text-gray-700 py-2 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="Monday">Monday</option>
+                        <option value="Tuesday">Tuesday</option>
+                        <option value="Wednesday">Wednesday</option>
+                        <option value="Thursday">Thursday</option>
+                        <option value="Friday">Friday</option>
+                        <option value="Saturday">Saturday</option>
+                        <option value="Sunday">Sunday</option>
+                    </select>
+                </div>
+                <div id="tomorrowIndicator" class="text-gray-600"></div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="space-y-6">
+            <!-- Week Section -->
+            <section class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-semibold text-gray-800">Semana</h2>
+<div class="flex gap-2">
+                        <button id="addWeekTaskBtn" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg flex items-center gap-2">
+                            <i data-feather="plus"></i> Adicionar Tarefa
+</button>
+                        <button id="clearWeekBtn" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg flex items-center gap-2">
+                            <i data-feather="trash-2"></i> Limpar Semana
+</button>
+                    </div>
+                </div>
+                <div id="weekTasksContainer" class="space-y-4">
+                    <!-- Days will be populated here -->
+                </div>
+            </section>
+
+            <!-- Today Section -->
+            <section class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-semibold text-gray-800">Hoje</h2>
+<div class="flex gap-2">
+                        <button id="addTodayTaskBtn" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg flex items-center gap-2">
+                            <i data-feather="plus"></i> Adicionar Tarefa
+</button>
+                        <button id="clearTodayBtn" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg flex items-center gap-2">
+                            <i data-feather="trash-2"></i> Limpar Hoje
+</button>
+                    </div>
+                </div>
+                <div id="todayTasksContainer" class="space-y-3">
+                    <!-- Today's tasks will be populated here -->
+                </div>
+            </section>
+
+            <!-- Tomorrow Section -->
+            <section class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-semibold text-gray-800">Amanhã</h2>
+<div class="flex gap-2">
+                        <button id="addTomorrowTaskBtn" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg flex items-center gap-2">
+                            <i data-feather="plus"></i> Adicionar Tarefa
+</button>
+                        <button id="clearTomorrowBtn" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg flex items-center gap-2">
+                            <i data-feather="trash-2"></i> Limpar Amanhã
+</button>
+                    </div>
+                </div>
+                <div id="tomorrowTasksContainer" class="space-y-3">
+                    <!-- Tomorrow's tasks will be populated here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Add Task Modal -->
+        <div id="taskModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+            <div class="bg-white rounded-lg p-6 w-full max-w-md">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-semibold" id="modalTitle">Adicionar Nova Tarefa</h3>
+<button id="closeModalBtn" class="text-gray-500 hover:text-gray-700">
+                        <i data-feather="x"></i>
+                    </button>
+                </div>
+                <form id="taskForm" class="space-y-4">
+                    <input type="hidden" id="taskId">
+                    <div>
+                        <label for="taskTitle" class="block text-sm font-medium text-gray-700 mb-1">Título da Tarefa</label>
+<input type="text" id="taskTitle" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    <div>
+                        <label for="taskCategory" class="block text-sm font-medium text-gray-700 mb-1">Categoria</label>
+<select id="taskCategory" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="work" class="text-purple-600">Trabalho</option>
+                            <option value="study" class="text-blue-600">Estudo</option>
+                            <option value="sports" class="text-green-600">Esportes</option>
+                            <option value="leisure" class="text-yellow-600">Lazer</option>
+                            <option value="health" class="text-pink-600">Saúde</option>
+                            <option value="other" class="text-gray-600">Outro</option>
+</select>
+                    </div>
+                    <div id="dayOfWeekContainer">
+                        <label for="taskDay" class="block text-sm font-medium text-gray-700 mb-1">Dia</label>
+<select id="taskDay" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="Monday">Monday</option>
+                            <option value="Tuesday">Tuesday</option>
+                            <option value="Wednesday">Wednesday</option>
+                            <option value="Thursday">Thursday</option>
+                            <option value="Friday">Friday</option>
+                            <option value="Saturday">Saturday</option>
+                            <option value="Sunday">Sunday</option>
+                        </select>
+                    </div>
+                    <div class="flex justify-end gap-2">
+                        <button type="button" id="cancelTaskBtn" class="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-100">Cancelar</button>
+                        <button type="submit" class="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600">Salvar Tarefa</button>
+</div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Confirmation Modal -->
+        <div id="confirmModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+            <div class="bg-white rounded-lg p-6 w-full max-w-md">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-semibold" id="confirmTitle">Confirmar Ação</h3>
+<button id="closeConfirmBtn" class="text-gray-500 hover:text-gray-700">
+                        <i data-feather="x"></i>
+                    </button>
+                </div>
+                    <p id="confirmMessage" class="mb-4">Tem certeza que deseja realizar esta ação?</p>
+<div class="flex justify-end gap-2">
+                    <button id="cancelConfirmBtn" class="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-100">Cancelar</button>
+                    <button id="confirmActionBtn" class="px-4 py-2 bg-red-500 text-white rounded-md hover:bg-red-600">Confirmar</button>
+</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        feather.replace();
+    </script>
+<script src="https://huggingface.co/deepsite/deepsite-badge.js"></script>
+</body>
+</html>
